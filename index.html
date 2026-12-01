@@ -40,7 +40,13 @@ button{cursor:pointer}
 header{padding:18px 0 8px}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}
 .logo{font:700 30px/1 "Space Grotesk",sans-serif;margin:0;letter-spacing:-.5px}
-.logo span{color:var(--pink)}
+.logo{display:flex;align-items:center;gap:10px}.lgi{width:40px;height:40px;flex:none}
+.bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.bloque{border-radius:18px;padding:16px;background:var(--card2)}
+.bloque.guard{background:color-mix(in srgb,var(--pink) 9%,var(--card2))}
+.bloque .big{font-size:clamp(30px,5vw,44px)}
+.bloque .accs{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:12px}
+.bloque .acc{background:var(--card)}
 .sub{margin:2px 0 0;color:var(--mut);font-size:14px}
 .mesnav{display:flex;align-items:center;gap:6px}
 .mesnav b{font:700 18px "Space Grotesk",Inter,sans-serif;min-width:150px;text-align:center;text-transform:capitalize}
@@ -150,8 +156,9 @@ form{display:grid;gap:12px}
 .fondo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:inset 0 0 0 1px #0002}
 .fondo.on{outline:3px solid var(--pink)}
 input[type=color]{width:52px;height:44px;padding:3px;cursor:pointer}
-.rincon{position:relative;border-radius:18px;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--r) 70%,#fff) 0 38%,var(--r) 70%);height:215px;display:grid;place-items:end center;padding-bottom:34px;overflow:hidden;margin:4px 0 10px}
-.rincon::after{content:"";position:absolute;bottom:22px;left:50%;width:calc(70px * var(--s));height:12px;transform:translateX(-50%);border-radius:50%;background:#0003;filter:blur(2px)}
+.rincon{position:relative;border-radius:18px;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--r) 70%,#fff) 0 38%,var(--r) 70%);display:flex;flex-direction:column;align-items:center;padding:10px 10px 0;padding-bottom:34px;overflow:hidden;margin:4px 0 10px}
+.mascsvg{width:190px;height:218px;display:block;transform-origin:50% 95%}
+.rincon .bocata{position:static;align-self:stretch}
 .masc{position:relative;font-size:64px;line-height:1;transform:scale(var(--s));transform-origin:50% 90%;transition:transform .8s cubic-bezier(.3,1.6,.5,1);z-index:1;margin-top:-6px}
 .masc .ac{position:absolute;font-size:.46em;line-height:1}
 .ac.top{top:-.42em;left:50%;transform:translateX(-50%)}.ac.cara{top:.38em;left:50%;transform:translateX(-50%);font-size:.4em}
@@ -159,10 +166,10 @@ input[type=color]{width:52px;height:44px;padding:3px;cursor:pointer}
 .ac.cuello{bottom:-.08em;left:50%;transform:translateX(-50%)}.ac.vuela{top:-.35em;right:-.6em}
 .bocata{position:absolute;top:10px;left:10px;right:10px;background:#fffffff0;color:#06222e;border-radius:12px;padding:5px 10px;font-size:13px;font-weight:600;text-align:center;z-index:2}
 .rincon .chispa{position:absolute;font-size:18px;z-index:2}
-.llena .masc{animation:feliz 1.6s ease-in-out infinite}
-.boing .masc{animation:boing .7s ease}
-@keyframes feliz{0%,100%{transform:scale(var(--s)) rotate(-4deg)}50%{transform:scale(calc(var(--s)*1.04)) rotate(4deg)}}
-@keyframes boing{0%{transform:scale(var(--s))}30%{transform:scale(calc(var(--s)*1.25),calc(var(--s)*.85))}60%{transform:scale(calc(var(--s)*.92),calc(var(--s)*1.1))}100%{transform:scale(var(--s))}}
+.llena .mascsvg{animation:feliz 1.6s ease-in-out infinite}
+.boing .mascsvg{animation:boing .7s ease}
+@keyframes feliz{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
+@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.12,.9)}60%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
 .swr{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--sw)}
 .swr.on{outline:3px solid var(--pink);outline-offset:1px}
 .dz{border:1px dashed var(--neg);border-radius:16px;padding:14px}
@@ -209,7 +216,9 @@ header{padding-top:max(18px,env(safe-area-inset-top))}
  .fig{min-height:200px}
  .it{padding:8px 4px;gap:10px}.it .e{width:34px;height:34px;font-size:18px;border-radius:10px}.it .am{font-size:14px}.it .tx small{font-size:12px}
  .calstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.calstats div{padding:10px;border-radius:12px}.calstats b{font-size:17px}.calstats small{font-size:11px}
- .rincon{height:175px;padding-bottom:26px}.masc{font-size:50px}.bocata{font-size:12px}
+ .mascsvg{width:160px;height:184px}.bocata{font-size:12px}
+ .lgi{width:32px;height:32px}.logo{gap:8px}
+ .bloque{padding:12px;border-radius:14px}.bloque .accs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .meta{padding:12px}.meta .e{font-size:30px}
  .sheet{padding:16px;border-radius:18px}
  .chip{min-height:36px;font-size:13px;padding:0 10px}
@@ -217,7 +226,7 @@ header{padding-top:max(18px,env(safe-area-inset-top))}
  nav.tabs button{min-height:48px}
  .note{font-size:12px}
  .kpi:last-child:nth-child(odd){grid-column:1/-1}
- .acc .btn{font-size:12px;white-space:nowrap}
+ .acc .btn{font-size:12px;white-space:normal;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -226,7 +235,7 @@ header{padding-top:max(18px,env(safe-area-inset-top))}
 <div class="wrap">
 <header>
  <div class="top">
-  <div><h1 class="logo">Albalance <span>✦</span></h1><p class="sub" id="saludo">Las cuentas claras, mes a mes</p></div>
+  <div><h1 class="logo"><svg class="lgi" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="var(--pink)"/><path d="M50 16 80 84H65l-6-14H41l-6 14H20z" fill="#fff"/><path d="M45 59h10l-5-13z" fill="var(--pink)"/><path d="M22 70 44 56l10 6 22-18" fill="none" stroke="#06222e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 40h10v10" fill="none" stroke="#06222e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffc93c"/></svg>Albalance</h1><p class="sub" id="saludo">Las cuentas claras, mes a mes</p></div>
   <div class="mesnav">
    <button class="ib" data-act="mes" data-n="-1" aria-label="Mes anterior">‹</button>
    <b id="mesTxt"></b>
@@ -295,9 +304,47 @@ const ACCES=[['🎩','Sombrero','top'],['👑','Corona','top'],['🎀','Lazo','l
 const RINCON=['#ffd6e5','#e5dcff','#cfe8ff','#c8f2e4','#fff1b8','#ffd9c2','#e2e8f0','#d7f5c4'];
 function frase(q,n){const pre=n?n+': ':'';return pre+(q>=1?'¡Estoy llenísimo! Meta cumplida 🎉':q>=.75?'¡Casi reviento de ahorros! 🤩':q>=.5?'¡Ya se me nota la barriguita! 😋':q>=.25?'Ñam, voy engordando poco a poco':q>0?'Empiezo a coger fuerzas 💪':'Tengo hambre de euros… ¡dame de comer! 🥺')}
 let boingId=null;
-function rincon(m,q){const a=ACCES.find(x=>x[0]===m.acc);const s=(.6+.72*Math.min(1,Math.max(0,q))).toFixed(2);const lleno=q>=1;
- return `<div class="rincon${lleno?' llena':''}${boingId===m.id?' boing':''}" style="--r:${esc(m.rincon||RINCON[0])};--s:${s}" role="img" aria-label="${esc((m.mnombre||'Tu mascota')+' está al '+Math.round(Math.min(1,q)*100)+' %')}"><span class="bocata">${esc(frase(q,m.mnombre))}</span>
- <div class="masc"><span>${esc(m.mascota)}</span>${a?`<span class="ac ${a[2]}">${a[0]}</span>`:''}</div>${lleno?'<span class="chispa" style="left:18%;top:45%">✨</span><span class="chispa" style="right:16%;top:55%">✨</span><span class="chispa" style="left:26%;bottom:18%">🎉</span>':''}</div>`}
+const ESP={'🐷':{c:'#ffb6cc',d:'#ff8fb1',b:'#ffd9e6',e:'cerdo',n:'cerdo',t:'rizo'},'🐱':{c:'#ffb347',d:'#e8922a',b:'#ffe2b8',e:'gato',n:'gato',t:'larga',bigote:1},'🐶':{c:'#d9a066',d:'#a8733f',b:'#f6dcb8',e:'perro',n:'hocico',t:'corta'},'🐼':{c:'#ffffff',d:'#2b2b2b',b:'#efefef',e:'redonda',n:'hocico',t:'bola',parche:1},'🐰':{c:'#ece6f7',d:'#c9bfe3',b:'#ffffff',e:'conejo',n:'gato',t:'pompon'},'🦊':{c:'#ff8a3d',d:'#d9621a',b:'#fff3e6',e:'zorro',n:'hocico',t:'zorro'},'🐸':{c:'#7ccf6b',d:'#4fa63f',b:'#d9f2c9',e:'rana',n:'rana',t:''},'🐲':{c:'#7fd1b9',d:'#3f9e83',b:'#fff1c1',e:'dragon',n:'gato',t:'dragon',alas:1},'🐹':{c:'#f2c38b',d:'#d39b5a',b:'#fff4e3',e:'peque',n:'gato',t:'',mofletes:1},'🐻':{c:'#b07a4f',d:'#8a5a35',b:'#e8c9a6',e:'redonda',n:'hocico',t:'bola'},'🐮':{c:'#ffffff',d:'#3a3a3a',b:'#ffe4ec',e:'vaca',n:'vaca',t:'vaca',manchas:1},'🐧':{c:'#2f3e55',d:'#1d2838',b:'#ffffff',e:'',n:'pico',t:'',pata:'#ffa53d',mascara:1},'🦄':{c:'#ffffff',d:'#e3d8f5',b:'#fdf0ff',e:'unicornio',n:'gato',t:'crin'}};
+function mascotaSVG(m,q){const s=ESP[m.mascota]||ESP['🐷'],p=Math.min(1,Math.max(0,q)),rx=27+29*p,ry=46+8*p,cy=198-ry,bel=14+26*p,lx=14+12*p,L=s.pata||s.d,X=100+rx-6;
+ let g=`<ellipse cx="100" cy="210" rx="${36+28*p}" ry="7" fill="#06222e" opacity=".13"/>`;
+ if(s.alas)g+=`<path d="M${100-rx+8} ${cy-24}l-34-22 6 18-14 4 18 12z" fill="${s.d}"/><path d="M${100+rx-8} ${cy-24}l34-22-6 18 14 4-18 12z" fill="${s.d}"/>`;
+ const T={rizo:`<path d="M${X} 150c12-2 12 10 4 10s-2-12 8-10" fill="none" stroke="${s.d}" stroke-width="3.5" stroke-linecap="round"/>`,larga:`<path d="M${X-4} 172c22 4 30-14 22-36" fill="none" stroke="${s.d}" stroke-width="8" stroke-linecap="round"/>`,corta:`<path d="M${X-2} 160l16-14" stroke="${s.d}" stroke-width="7" stroke-linecap="round"/>`,bola:`<circle cx="${X}" cy="170" r="8" fill="${s.d}"/>`,pompon:`<circle cx="${X}" cy="168" r="9" fill="#fff" stroke="${s.d}" stroke-width="1.5"/>`,zorro:`<path d="M${X-6} 176c30 6 40-24 24-44-4 18-14 30-24 30z" fill="${s.c}"/><path d="M${X+18} 132c8 6 10 14 6 22-6-6-8-14-6-22z" fill="#fff"/>`,dragon:`<path d="M${X-4} 176c20 6 32-4 34-22" fill="none" stroke="${s.c}" stroke-width="9" stroke-linecap="round"/><path d="M${X+30} 154l-6-12 14 4z" fill="${s.d}"/>`,vaca:`<path d="M${X-2} 160c12 4 16 14 14 24" fill="none" stroke="${s.d}" stroke-width="3" stroke-linecap="round"/><circle cx="${X+12}" cy="186" r="5" fill="${s.d}"/>`,crin:`<path d="M${X-4} 168c18 2 26-10 22-24 10 8 10 22-2 30z" fill="#ff9ccf"/><path d="M${X} 172c14 4 24-2 26-12" fill="none" stroke="#b79cff" stroke-width="5" stroke-linecap="round"/>`};
+ g+=T[s.t]||'';
+ g+=`<rect x="${100-lx-9}" y="${cy+ry-18}" width="18" height="${s.pata?20:26}" rx="9" fill="${L}"/><rect x="${100+lx-9}" y="${cy+ry-18}" width="18" height="${s.pata?20:26}" rx="9" fill="${L}"/>`;
+ g+=`<ellipse cx="100" cy="${cy}" rx="${rx}" ry="${ry}" fill="${s.c}"/>`;
+ if(s.manchas)g+=`<ellipse cx="${100-rx*.55}" cy="${cy-10}" rx="${8+5*p}" ry="10" fill="${s.d}"/><ellipse cx="${100+rx*.6}" cy="${cy+14}" rx="${7+4*p}" ry="8" fill="${s.d}"/>`;
+ g+=`<ellipse cx="100" cy="${cy+6+4*p}" rx="${s.mascara?bel+6:bel}" ry="${bel*.92+4}" fill="${s.b}"/>`;
+ if(p>.6)g+=`<path d="M100 ${cy+2+4*p}c-3 0-3 4 0 4" stroke="${s.d}" stroke-width="1.5" fill="none"/>`;
+ g+=`<ellipse cx="${100-rx+4}" cy="${cy-6}" rx="8" ry="14" fill="${s.d}" transform="rotate(${20+15*p} ${100-rx+4} ${cy-6})"/><ellipse cx="${100+rx-4}" cy="${cy-6}" rx="8" ry="14" fill="${s.d}" transform="rotate(${-20-15*p} ${100+rx-4} ${cy-6})"/>`;
+ const E={cerdo:`<path d="M72 46l6-20 16 14z" fill="${s.d}"/><path d="M128 46l-6-20-16 14z" fill="${s.d}"/>`,gato:`<path d="M68 52l2-30 22 16z" fill="${s.c}"/><path d="M74 46l2-16 11 9z" fill="#ffd0df"/><path d="M132 52l-2-30-22 16z" fill="${s.c}"/><path d="M126 46l-2-16-11 9z" fill="#ffd0df"/>`,zorro:`<path d="M66 54l0-34 26 18z" fill="${s.c}"/><path d="M72 46l0-18 13 10z" fill="#fff"/><path d="M134 54l0-34-26 18z" fill="${s.c}"/><path d="M128 46l0-18-13 10z" fill="#fff"/>`,conejo:`<ellipse cx="86" cy="22" rx="9" ry="26" fill="${s.c}"/><ellipse cx="86" cy="24" rx="4.5" ry="18" fill="#ffd0df"/><ellipse cx="114" cy="22" rx="9" ry="26" fill="${s.c}"/><ellipse cx="114" cy="24" rx="4.5" ry="18" fill="#ffd0df"/>`,redonda:`<circle cx="72" cy="42" r="12" fill="${s.parche?s.d:s.c}"/><circle cx="72" cy="42" r="6" fill="${s.parche?s.d:s.b}"/><circle cx="128" cy="42" r="12" fill="${s.parche?s.d:s.c}"/><circle cx="128" cy="42" r="6" fill="${s.parche?s.d:s.b}"/>`,peque:`<circle cx="76" cy="42" r="9" fill="${s.d}"/><circle cx="76" cy="42" r="5" fill="#ffd0df"/><circle cx="124" cy="42" r="9" fill="${s.d}"/><circle cx="124" cy="42" r="5" fill="#ffd0df"/>`,vaca:`<path d="M80 38c-4-8-2-14 4-16" fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/><path d="M120 38c4-8 2-14-4-16" fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/><ellipse cx="64" cy="58" rx="12" ry="6" fill="${s.c}" stroke="${s.d}" stroke-width="1"/><ellipse cx="136" cy="58" rx="12" ry="6" fill="${s.c}" stroke="${s.d}" stroke-width="1"/>`,dragon:`<path d="M78 40l2-18 10 12z" fill="#fff1c1"/><path d="M122 40l-2-18-10 12z" fill="#fff1c1"/>`,unicornio:`<path d="M74 46l4-16 12 10z" fill="${s.c}" stroke="${s.d}"/><path d="M126 46l-4-16-12 10z" fill="${s.c}" stroke="${s.d}"/>`,rana:`<circle cx="82" cy="42" r="13" fill="${s.c}"/><circle cx="118" cy="42" r="13" fill="${s.c}"/>`};
+ g+='<g transform="translate(0 12)">'+(E[s.e]||'');
+ g+=`<rect x="83" y="88" width="34" height="26" rx="10" fill="${s.c}"/>`;
+ g+=`<circle cx="100" cy="68" r="34" fill="${s.c}"${s.c==='#ffffff'?` stroke="${s.d}" stroke-width="1"`:''}/>`;
+ if(s.e==='perro')g+=`<ellipse cx="68" cy="66" rx="10" ry="20" fill="${s.d}" transform="rotate(18 68 66)"/><ellipse cx="132" cy="66" rx="10" ry="20" fill="${s.d}" transform="rotate(-18 132 66)"/>`;
+ if(s.e==='unicornio')g+=`<path d="M100 18l7 22h-14z" fill="#ffd34d" stroke="#e3a100"/><path d="M70 54c-6-14 6-24 16-22-10 4-12 12-8 22z" fill="#ff9ccf"/><path d="M76 40c4-10 14-12 20-8-8 0-14 4-16 10z" fill="#b79cff"/>`;
+ if(s.mascara)g+=`<ellipse cx="100" cy="74" rx="26" ry="23" fill="#fff"/>`;
+ if(s.parche)g+=`<ellipse cx="87" cy="67" rx="8" ry="10" fill="${s.d}" transform="rotate(20 87 67)"/><ellipse cx="113" cy="67" rx="8" ry="10" fill="${s.d}" transform="rotate(-20 113 67)"/>`;
+ if(s.mofletes)g+=`<ellipse cx="76" cy="80" rx="13" ry="10" fill="${s.b}"/><ellipse cx="124" cy="80" rx="13" ry="10" fill="${s.b}"/>`;
+ if(s.e==='rana')g+=`<circle cx="82" cy="42" r="8" fill="#fff"/><circle cx="118" cy="42" r="8" fill="#fff"/><circle cx="83" cy="43" r="4" fill="#06222e"/><circle cx="119" cy="43" r="4" fill="#06222e"/>`;
+ else{const ec=s.parche?'#fff':'#06222e';
+  if(p>=1)g+=`<path d="M83 68q5-7 10 0M107 68q5-7 10 0" fill="none" stroke="${ec}" stroke-width="3" stroke-linecap="round"/>`;
+  else g+=`<circle cx="88" cy="66" r="${p>=.75?4.6:4}" fill="${ec}"/><circle cx="112" cy="66" r="${p>=.75?4.6:4}" fill="${ec}"/>${s.parche?'<circle cx="88.5" cy="66.5" r="2.4" fill="#06222e"/><circle cx="112.5" cy="66.5" r="2.4" fill="#06222e"/>':`<circle cx="89.5" cy="64.5" r="1.4" fill="#fff"/><circle cx="113.5" cy="64.5" r="1.4" fill="#fff"/>${p>=.75?'<circle cx="86.5" cy="68" r=".9" fill="#fff"/><circle cx="110.5" cy="68" r=".9" fill="#fff"/>':''}`}`;}
+ if(p<=0)g+=`<path d="${s.e==='rana'?'M72 34l10-4M128 34l-10-4':'M81 60l10-4M119 60l-10-4'}" stroke="#06222e" stroke-width="2.5" stroke-linecap="round"/><path d="${s.e==='rana'?'M80 52q-3 5 0 7q3-2 0-7z':'M86 74q-3 5 0 7q3-2 0-7z'}" fill="#7cc4ff"/>`;
+ g+=`<ellipse cx="80" cy="78" rx="6" ry="3.5" fill="#ff7aa8" opacity="${(.2+.5*p).toFixed(2)}"/><ellipse cx="120" cy="78" rx="6" ry="3.5" fill="#ff7aa8" opacity="${(.2+.5*p).toFixed(2)}"/>`;
+ const N={cerdo:`<ellipse cx="100" cy="80" rx="11" ry="8" fill="${s.d}"/><circle cx="96" cy="80" r="2" fill="#c2507a"/><circle cx="104" cy="80" r="2" fill="#c2507a"/>`,vaca:`<ellipse cx="100" cy="84" rx="18" ry="11" fill="#ffc2d4"/><circle cx="94" cy="84" r="2.2" fill="#c2507a"/><circle cx="106" cy="84" r="2.2" fill="#c2507a"/>`,hocico:`<ellipse cx="100" cy="82" rx="12" ry="9" fill="${s.parche?'#fff':s.b}"/><ellipse cx="100" cy="78" rx="5" ry="3.5" fill="#2b2b2b"/>`,gato:`<path d="M96 76h8l-4 4z" fill="#ff7aa8"/>`,pico:`<path d="M92 78h16l-8 9z" fill="#ffa53d"/>`};
+ g+=N[s.n]||'';
+ {const my={cerdo:92,vaca:99,hocico:88,gato:85,pico:92,rana:82}[s.n]||86,w=s.n==='rana'?14:8;
+  g+=p<=0?`<path d="M${100-w} ${my+4}q${w} -8 ${2*w} 0" fill="none" stroke="#06222e" stroke-width="2" stroke-linecap="round"/>`
+   :p<.25?`<path d="M${100-w*.7} ${my+1}h${w*1.4}" stroke="#06222e" stroke-width="2" stroke-linecap="round"/>`
+   :p<.75?`<path d="M${100-w} ${my}q${w} 8 ${2*w} 0" fill="none" stroke="#06222e" stroke-width="2" stroke-linecap="round"/>`
+   :`<path d="M${100-w-1} ${my-1}q${w+1} 16 ${2*w+2} 0z" fill="#c2304f"/><path d="M${100-w*.5} ${my+5}q${w*.5} 4 ${w} 0" fill="#ff8fb1"/>`;}
+ if(s.bigote)g+=`<g stroke="#06222e" stroke-width="1" stroke-linecap="round"><line x1="70" y1="76" x2="84" y2="78"/><line x1="70" y1="82" x2="84" y2="81"/><line x1="130" y1="76" x2="116" y2="78"/><line x1="130" y1="82" x2="116" y2="81"/></g>`;
+ const a=ACCES.find(x=>x[0]===m.acc);if(a){const P={top:[100,32,30],cara:[100,67,26],lado:[128,40,22],flor:[72,40,22],cuello:[100,106,26],vuela:[160,36,22]}[a[2]];g+=`<text x="${P[0]}" y="${P[1]}" font-size="${P[2]}" text-anchor="middle" dominant-baseline="middle">${a[0]}</text>`}
+ g+='</g>';
+ if(p>=1)g+=`<path d="M34 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc93c"/><path d="M166 100l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc93c"/><path d="M150 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ff2e7e"/>`;
+ return `<svg class="mascsvg" viewBox="0 0 200 230" aria-hidden="true">${g}</svg>`}
+function rincon(m,q){const lleno=q>=1;
+ return `<div class="rincon${lleno?' llena':''}${boingId===m.id?' boing':''}" style="--r:${esc(m.rincon||RINCON[0])}" role="img" aria-label="${esc((m.mnombre||'Tu mascota')+' está al '+Math.round(Math.min(1,q)*100)+' %')}"><span class="bocata">${esc(frase(q,m.mnombre))}</span>${mascotaSVG(m,q)}</div>`}
 const METAEMO=['🏖️','✈️','🚗','💻','📱','🎓','🏠','🛟','🎁','💍','🐱','🎄','🎮','👟','🎧','💃'];
 
 function defaults(){return{v:1,upd:0,nombre:'Alba',sueldo:0,frec:'mensual',diaCobro:1,diaSemana:5,objetivo:10000,reparto:{ahorro:0,inversion:0,efectivo:0},
@@ -366,6 +413,7 @@ function movLabel(m){if(m.tipo==='transfer'){const a=acc(m.cuenta)||{},b=acc(m.d
  const c=catInfo(m.cat),a=acc(m.cuenta)||{};return{e:m.emoji||c[1],t:m.nota||c[2],s:`${c[2]} · ${a.emoji||''} ${a.nombre||''}`}}
 function rowMov(m,fecha){const L=movLabel(m);const cls=m.tipo==='ingreso'?'pos':m.tipo==='gasto'?'neg':'';const sg=m.tipo==='ingreso'?'+':m.tipo==='gasto'?'−':'';
  return `<button class="it" data-act="editMov" data-id="${esc(m.id)}"><span class="e">${esc(L.e)}</span><span class="tx"><b>${esc(L.t)}</b><small>${esc(L.s)}${fecha?' · '+esc(fechaCorta(m.fecha)):''}</small></span><span class="am ${cls}">${sg}${eur(m.importe)}</span></button>`}
+const oc=v=>S.oculto?'****** €':eur(v);
 const pct=(a,b)=>b>0?Math.max(0,Math.min(100,a/b*100)):0;
 
 /* ---------- vistas ---------- */
@@ -384,14 +432,17 @@ function vInicio(){
  ${nuevo?`<section class="card welcome"><h2>👋 ¡Hola, ${esc(S.nombre)}!</h2><p class="lbl">Empieza en Ajustes: pon tu sueldo, lo que tienes ahora en cada cuenta y cuánto quieres mandar al ahorro y a la inversión cada mes. Después, cada vez que cobres, pulsa «Repartir nómina» y listo.</p><div class="row" style="margin-top:12px"><button class="btn pri" data-view="ajustes">⚙️ Configurar mis cuentas</button></div></section>`:''}
  ${LOCAL&&S.movs.length>5&&(!S.ultimaCopia||(Date.now()-new Date(S.ultimaCopia))/864e5>30)?`<section class="card" style="border-color:var(--pink)"><div class="row" style="justify-content:space-between"><span>💾 Hace tiempo que no guardas una copia de tus datos.</span><button class="btn sm pri" data-act="descargar">⬇️ Descargar copia</button></div></section>`:''}
  <section class="card">
-  <div class="hero-top"><div><p class="lbl">Tu dinero a fin de ${esc(mesTxt(cur))}</p><p class="big num">${eur(tot)}</p>
-  <p class="lbl ${dif>=0?'pos':'neg'}" style="font-weight:600">${dif>=0?'▲':'▼'} ${eur(Math.abs(dif))} respecto a ${esc(MES[+prevK.slice(5)-1])}</p></div>
+  <div class="hero-top"><div class="row" style="gap:8px"><p class="lbl" style="font-weight:600">Tu dinero a fin de ${esc(mesTxt(cur))}</p><button class="ib" data-act="ojo" aria-pressed="${!!S.oculto}" aria-label="${S.oculto?'Mostrar importes':'Ocultar importes'}" title="${S.oculto?'Mostrar importes':'Ocultar importes'}">${S.oculto?'🙈':'👁️'}</button></div>
   <div class="row"><button class="btn pri" data-act="nomina">💰 Repartir nómina</button><button class="btn" data-act="add">＋ Apuntar</button></div></div>
-  <div class="dist" role="img" aria-label="Reparto del dinero por tipo de cuenta">${Object.entries(porT).map(([t,v])=>`<i style="width:${pct(v,sp)}%;background:${TIPOS[t].c}" title="${TIPOS[t].n}: ${eur(v)}"></i>`).join('')}</div>
-  <div class="accs">${S.cuentas.map(c=>{const sa=saldo(c.id,fin),va=valorCuenta(c,fin);const rent=tieneValor(c)&&fin>=HOY()?va-sa:null;
-   return `<div class="acc" style="--c:${TIPOS[c.tipo].c}"><span class="e">${esc(c.emoji)}</span><p class="n">${esc(c.nombre)}</p><span class="v ${va<0?'neg':''}">${eur(va)}</span>
-   <small>${pct(Math.max(0,va),sp).toFixed(0)} % de tu dinero${rent!=null?` · aportado ${eur(sa)} · <span class="${rent>=0?'pos':'neg'}">${rent>=0?'+':''}${eur(rent)}</span>`:''}</small>
-   ${c.tipo==='inversion'?`<button class="btn sm ghost" style="margin-top:6px;padding:0" data-act="valor" data-id="${esc(c.id)}">✏️ Actualizar valor</button>`:''}</div>`}).join('')}</div>
+  <div class="bloques">${[['gasto','💳 Para gastar','Efectivo y banco',['efectivo','banco']],['guard','🔒 Ahorrado','Ahorro e inversión: no se toca',['ahorro','inversion']]].map(([k,tit,sub,ts])=>{
+   const cs=S.cuentas.filter(c=>ts.includes(c.tipo)),tot=cs.reduce((a,c)=>a+valorCuenta(c,fin),0),dd=cs.reduce((a,c)=>a+saldo(c.id,fin)-saldo(c.id,finMes(prevK)),0),sp=cs.reduce((a,c)=>a+Math.max(0,valorCuenta(c,fin)),0);
+   return `<div class="bloque ${k}"><p class="lbl" style="font-weight:600;color:var(--ink)">${tit}</p><p class="lbl" style="font-size:13px">${sub}</p><p class="big num ${tot<0?'neg':''}">${oc(tot)}</p>
+   <p class="lbl ${dd>=0?'pos':'neg'}" style="font-weight:600;font-size:14px">${dd>=0?'▲':'▼'} ${oc(Math.abs(dd))} este mes</p>
+   <div class="accs">${cs.map(c=>{const sa=saldo(c.id,fin),va=valorCuenta(c,fin);const rent=tieneValor(c)&&fin>=HOY()?va-sa:null;
+    return `<div class="acc" style="--c:${TIPOS[c.tipo].c}"><span class="e">${esc(c.emoji)}</span><p class="n">${esc(c.nombre)}</p><span class="v ${va<0?'neg':''}">${oc(va)}</span>
+    <small>${cs.length>1&&!S.oculto?pct(Math.max(0,va),sp).toFixed(0)+' % del bloque':''}${rent!=null?`${cs.length>1?' · ':''}aportado ${oc(sa)} · <span class="${rent>=0?'pos':'neg'}">${rent>=0?'+':''}${oc(rent)}</span>`:''}</small>
+    ${c.tipo==='inversion'?`<button class="btn sm ghost" style="margin-top:6px;padding:0" data-act="valor" data-id="${esc(c.id)}">✏️ Actualizar valor</button>`:''}</div>`}).join('')||'<p class="note">Sin cuentas de este tipo</p>'}</div></div>`}).join('')}</div>
+  <p class="note">Todo junto: ${oc(tot)}${dif?` · ${dif>=0?'▲':'▼'} ${oc(Math.abs(dif))} respecto a ${esc(MES[+prevK.slice(5)-1])}`:''}</p>
  </section>
  <section class="kpis">
   <div class="kpi"><small>➕ Ingresos del mes</small><span class="v pos">${eur(st.ing)}</span><small>${st.sueldo?'💼 nómina '+eur(st.sueldo):'sin nómina apuntada'}</small></div>
@@ -659,6 +710,7 @@ document.addEventListener('click',ev=>{
  if(a==='setModo'){S.tema.modo=b.dataset.m;save();return}
  if(a==='setAcento'){S.tema.acento=b.dataset.c;save();return}
  if(a==='setFondo'){S.tema.fondo=b.dataset.k;save();return}
+ if(a==='ojo'){S.oculto=!S.oculto;save(S.oculto?'🙈 Importes ocultos':'👁️ Importes visibles');return}
  if(a==='add'){modalMov();return}
  if(a==='editMov'){const m=S.movs.find(x=>x.id===id);if(m)modalMov(m);return}
  if(a==='movDel'){snap();S.movs=S.movs.filter(x=>x.id!==id);closeModal();save('🗑️ Movimiento borrado',true);return}
