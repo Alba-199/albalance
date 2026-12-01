@@ -350,7 +350,7 @@ const METAEMO=['🏖️','✈️','🚗','💻','📱','🎓','🏠','🛟','�
 function defaults(){return{v:1,upd:0,nombre:'Alba',sueldo:0,frec:'mensual',diaCobro:1,diaSemana:5,objetivo:10000,reparto:{ahorro:0,inversion:0,efectivo:0},
  cuentas:[{id:'efe',emoji:'💵',nombre:'Efectivo',tipo:'efectivo',inicial:0},{id:'ban',emoji:'🏦',nombre:'Banco',tipo:'banco',inicial:0},{id:'aho',emoji:'🐷',nombre:'Cuenta de ahorro',tipo:'ahorro',inicial:0},{id:'inv',emoji:'📈',nombre:'Plan de inversión',tipo:'inversion',inicial:0,valor:''}],
  movs:[],deudas:[],metas:[],fijos:[],cats:[],tema:{modo:'auto',acento:'#ff2e7e',fondo:'hielo'}}}
-function fix(s){const d=defaults();for(const k in d)if(s[k]==null)s[k]=d[k];for(const k in d.reparto)if(s.reparto[k]==null)s.reparto[k]=0;for(const k in d.tema)if(s.tema[k]==null)s.tema[k]=d.tema[k];return s}
+function fix(s){const d=defaults();for(const k in d)if(s[k]==null)s[k]=d[k];for(const k in d.reparto)if(s.reparto[k]==null)s.reparto[k]=0;for(const k in d.tema)if(s.tema[k]==null)s.tema[k]=d.tema[k];if(!s.ocultos||typeof s.ocultos!=='object'){s.ocultos={gasto:!!s.oculto,guard:!!s.oculto}}delete s.oculto;return s}
 const LS='albalance-v1';
 let S=null;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
 S=fix(S&&S.cuentas?S:defaults());
@@ -432,17 +432,17 @@ function vInicio(){
  ${nuevo?`<section class="card welcome"><h2>👋 ¡Hola, ${esc(S.nombre)}!</h2><p class="lbl">Empieza en Ajustes: pon tu sueldo, lo que tienes ahora en cada cuenta y cuánto quieres mandar al ahorro y a la inversión cada mes. Después, cada vez que cobres, pulsa «Repartir nómina» y listo.</p><div class="row" style="margin-top:12px"><button class="btn pri" data-view="ajustes">⚙️ Configurar mis cuentas</button></div></section>`:''}
  ${LOCAL&&S.movs.length>5&&(!S.ultimaCopia||(Date.now()-new Date(S.ultimaCopia))/864e5>30)?`<section class="card" style="border-color:var(--pink)"><div class="row" style="justify-content:space-between"><span>💾 Hace tiempo que no guardas una copia de tus datos.</span><button class="btn sm pri" data-act="descargar">⬇️ Descargar copia</button></div></section>`:''}
  <section class="card">
-  <div class="hero-top"><div class="row" style="gap:8px"><p class="lbl" style="font-weight:600">Tu dinero a fin de ${esc(mesTxt(cur))}</p><button class="ib" data-act="ojo" aria-pressed="${!!S.oculto}" aria-label="${S.oculto?'Mostrar importes':'Ocultar importes'}" title="${S.oculto?'Mostrar importes':'Ocultar importes'}">${S.oculto?'🙈':'👁️'}</button></div>
+  <div class="hero-top"><p class="lbl" style="font-weight:600">Tu dinero a fin de ${esc(mesTxt(cur))}</p>
   <div class="row"><button class="btn pri" data-act="nomina">💰 Repartir nómina</button><button class="btn" data-act="add">＋ Apuntar</button></div></div>
   <div class="bloques">${[['gasto','💳 Para gastar','Efectivo y banco',['efectivo','banco']],['guard','🔒 Ahorrado','Ahorro e inversión: no se toca',['ahorro','inversion']]].map(([k,tit,sub,ts])=>{
-   const cs=S.cuentas.filter(c=>ts.includes(c.tipo)),tot=cs.reduce((a,c)=>a+valorCuenta(c,fin),0),dd=cs.reduce((a,c)=>a+saldo(c.id,fin)-saldo(c.id,finMes(prevK)),0),sp=cs.reduce((a,c)=>a+Math.max(0,valorCuenta(c,fin)),0);
-   return `<div class="bloque ${k}"><p class="lbl" style="font-weight:600;color:var(--ink)">${tit}</p><p class="lbl" style="font-size:13px">${sub}</p><p class="big num ${tot<0?'neg':''}">${oc(tot)}</p>
-   <p class="lbl ${dd>=0?'pos':'neg'}" style="font-weight:600;font-size:14px">${dd>=0?'▲':'▼'} ${oc(Math.abs(dd))} este mes</p>
+   const cs=S.cuentas.filter(c=>ts.includes(c.tipo)),tot=cs.reduce((a,c)=>a+valorCuenta(c,fin),0),dd=cs.reduce((a,c)=>a+saldo(c.id,fin)-saldo(c.id,finMes(prevK)),0),sp=cs.reduce((a,c)=>a+Math.max(0,valorCuenta(c,fin)),0),hid=!!S.ocultos[k],o=v=>hid?'****** €':eur(v);
+   return `<div class="bloque ${k}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p class="lbl" style="font-weight:600;color:var(--ink)">${tit}</p><button class="ib" data-act="ojo" data-k="${k}" aria-pressed="${hid}" aria-label="${hid?'Mostrar':'Ocultar'} importes de ${tit.slice(3)}" title="${hid?'Mostrar importes':'Ocultar importes'}">${hid?'🙈':'👁️'}</button></div><p class="lbl" style="font-size:13px">${sub}</p><p class="big num ${tot<0?'neg':''}">${o(tot)}</p>
+   <p class="lbl ${dd>=0?'pos':'neg'}" style="font-weight:600;font-size:14px">${dd>=0?'▲':'▼'} ${o(Math.abs(dd))} este mes</p>
    <div class="accs">${cs.map(c=>{const sa=saldo(c.id,fin),va=valorCuenta(c,fin);const rent=tieneValor(c)&&fin>=HOY()?va-sa:null;
-    return `<div class="acc" style="--c:${TIPOS[c.tipo].c}"><span class="e">${esc(c.emoji)}</span><p class="n">${esc(c.nombre)}</p><span class="v ${va<0?'neg':''}">${oc(va)}</span>
-    <small>${cs.length>1&&!S.oculto?pct(Math.max(0,va),sp).toFixed(0)+' % del bloque':''}${rent!=null?`${cs.length>1?' · ':''}aportado ${oc(sa)} · <span class="${rent>=0?'pos':'neg'}">${rent>=0?'+':''}${oc(rent)}</span>`:''}</small>
+    return `<div class="acc" style="--c:${TIPOS[c.tipo].c}"><span class="e">${esc(c.emoji)}</span><p class="n">${esc(c.nombre)}</p><span class="v ${va<0?'neg':''}">${o(va)}</span>
+    <small>${cs.length>1&&!hid?pct(Math.max(0,va),sp).toFixed(0)+' % del bloque':''}${rent!=null?`${cs.length>1?' · ':''}aportado ${o(sa)} · <span class="${rent>=0?'pos':'neg'}">${rent>=0?'+':''}${o(rent)}</span>`:''}</small>
     ${c.tipo==='inversion'?`<button class="btn sm ghost" style="margin-top:6px;padding:0" data-act="valor" data-id="${esc(c.id)}">✏️ Actualizar valor</button>`:''}</div>`}).join('')||'<p class="note">Sin cuentas de este tipo</p>'}</div></div>`}).join('')}</div>
-  <p class="note">Todo junto: ${oc(tot)}${dif?` · ${dif>=0?'▲':'▼'} ${oc(Math.abs(dif))} respecto a ${esc(MES[+prevK.slice(5)-1])}`:''}</p>
+  <p class="note">Todo junto: ${S.ocultos.gasto||S.ocultos.guard?'****** €':eur(tot)}${dif?` · ${dif>=0?'▲':'▼'} ${S.ocultos.gasto||S.ocultos.guard?'****** €':eur(Math.abs(dif))} respecto a ${esc(MES[+prevK.slice(5)-1])}`:''}</p>
  </section>
  <section class="kpis">
   <div class="kpi"><small>➕ Ingresos del mes</small><span class="v pos">${eur(st.ing)}</span><small>${st.sueldo?'💼 nómina '+eur(st.sueldo):'sin nómina apuntada'}</small></div>
@@ -710,7 +710,7 @@ document.addEventListener('click',ev=>{
  if(a==='setModo'){S.tema.modo=b.dataset.m;save();return}
  if(a==='setAcento'){S.tema.acento=b.dataset.c;save();return}
  if(a==='setFondo'){S.tema.fondo=b.dataset.k;save();return}
- if(a==='ojo'){S.oculto=!S.oculto;save(S.oculto?'🙈 Importes ocultos':'👁️ Importes visibles');return}
+ if(a==='ojo'){const k=b.dataset.k;S.ocultos[k]=!S.ocultos[k];save(S.ocultos[k]?'🙈 Importes ocultos':'👁️ Importes visibles');return}
  if(a==='add'){modalMov();return}
  if(a==='editMov'){const m=S.movs.find(x=>x.id===id);if(m)modalMov(m);return}
  if(a==='movDel'){snap();S.movs=S.movs.filter(x=>x.id!==id);closeModal();save('🗑️ Movimiento borrado',true);return}
